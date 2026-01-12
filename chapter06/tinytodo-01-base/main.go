@@ -19,6 +19,9 @@ func main() {
 	http.Handle("/static/",
 		http.StripPrefix("/static/", http.FileServer(http.Dir("static")))) // <3>
 
+	// WARNING: This exposes all files in the project directory to allow CSS access; use http.Dir("static") instead
+	// http.Handle("/static/", http.FileServer(http.Dir("static")))
+
 	http.HandleFunc("/todo", handleTodo) // <4>
 
 	err := http.ListenAndServe(":8080", nil)
